@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketing Studio | Internal Positioning Brief — Adam Kiszka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f8fa;
+      --surface-2: #eaf0f6;
+      --border: #cbd6e2;
+      --coral: #ff7a59;
+      --coral-light: #ffd6c9;
+      --coral-text: #c2410c;
+      --coral-dim: rgba(255,122,89,0.12);
+      --teal: #00a4bd;
+      --teal-text: #00748a;
+      --teal-dim: rgba(0,164,189,0.10);
+      --text: #33475b;
+      --text-muted: #516f90;
+      --text-dim: #99acc2;
+      --shadow: 0 1px 3px rgba(15,35,60,0.07), 0 1px 2px rgba(15,35,60,0.04);
+      --serif: 'Fraunces', serif;
+      --sans: 'Inter', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--coral-text);
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.2;
+      margin: 0 0 18px;
+    }
+
+    .lede {
+      color: var(--text-muted);
+      font-size: 17px;
+      max-width: 640px;
+      margin: 0 0 36px;
+    }
+
+    section {
+      padding: 88px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.pending { opacity: 0; transform: translateY(18px); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal.pending { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ---------- header ---------- */
+    header { padding: 80px 0 32px; border-bottom: 1px solid var(--border); }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-row svg { width: 28px; height: 28px; }
+
+    .logo-wordmark {
+      font-family: var(--sans);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .logo-sub {
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+
+    .doc-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--coral-dim);
+      color: var(--coral-text);
+      border: 1px solid var(--coral-light);
+      border-radius: 999px;
+      padding: 5px 14px;
+    }
+
+    .header-eyebrow { color: var(--text-muted); margin-bottom: 12px; }
+
+    h1 {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: clamp(36px, 6vw, 56px);
+      line-height: 1.05;
+      margin: 0 0 16px;
+      letter-spacing: -0.01em;
+    }
+
+    header .lede {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(17px, 2.2vw, 21px);
+      color: var(--text);
+      max-width: 600px;
+      margin-bottom: 0;
+    }
+
+    /* ---------- nav ---------- */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-inner::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 16px 22px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover { color: var(--text); }
+
+    .nav-btn.active {
+      color: var(--coral-text);
+      border-bottom-color: var(--coral);
+    }
+
+    /* ---------- pages ---------- */
+    .page { display: none; }
+    .page.active { display: block; animation: fadein .35s ease; }
+    @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ---------- content blocks ---------- */
+    .block {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .block:last-child { border-bottom: none; }
+
+    .block-body {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 660px;
+    }
+
+    /* ---------- loop grid ---------- */
+    .loop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+      max-width: 640px;
+    }
+
+    .loop-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .loop-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--coral-text);
+      margin-bottom: 8px;
+    }
+
+    .loop-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    /* ---------- accordion (why it wins) ---------- */
+    .win-dots {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .win-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background 0.2s;
+    }
+
+    .win-dot.active { background: var(--coral); }
+
+    .accordion-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow);
+    }
+
+    .accordion-card:hover { border-color: var(--text-dim); }
+
+    .accordion-card.active {
+      border-color: var(--coral);
+      background: var(--coral-dim);
+    }
+
+    .accordion-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .accordion-left {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .accordion-icon {
+      font-size: 18px;
+      color: var(--coral);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .accordion-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .accordion-chevron {
+      font-size: 16px;
+      color: var(--text-dim);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .accordion-card.active .accordion-chevron { transform: rotate(180deg); }
+
+    .accordion-body {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+
+    .accordion-card.active .accordion-body { display: block; }
+
+    /* ---------- proof ---------- */
+    .proof-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      max-width: 640px;
+    }
+
+    .proof-stats {
+      display: flex;
+      gap: 3rem;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .proof-stat-num {
+      font-family: var(--mono);
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--coral);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .proof-stat-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 8px;
+    }
+
+    .proof-body {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .proof-link {
+      color: var(--teal-text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .proof-link:hover { text-decoration: underline; }
+
+    /* ---------- stakeholder ask ---------- */
+    .ask-list { max-width: 640px; }
+
+    .ask-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ask-item:first-child { padding-top: 4px; }
+    .ask-item:last-child { border-bottom: none; }
+
+    .ask-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--coral-text);
+      min-width: 24px;
+      margin-top: 2px;
+      letter-spacing: 0.06em;
+    }
+
+    .ask-text {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      padding: 64px 0 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    footer .name {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 20px;
+    }
+
+    footer .role {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    footer a {
+      color: var(--teal-text);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    footer .built-note {
+      margin-top: 28px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 600px) {
+      .loop-grid { grid-template-columns: 1fr; }
+      .proof-stats { gap: 2rem; }
+      .header-top { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .wrap { padding: 0 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <div class="header-top">
+        <div class="logo-row">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M30 14V9.5A3.5 3.5 0 0 0 26.5 6h-1A3.5 3.5 0 0 0 22 9.5V14a9 9 0 0 0-5.5 8.2v.3a9 9 0 1 0 18 0v-.3A9 9 0 0 0 30 14Z" fill="#FF7A59"/>
+            <circle cx="27" cy="22.5" r="5" fill="white" opacity="0.4"/>
+          </svg>
+          <span class="logo-wordmark">Marketing Studio <span class="logo-sub">| HubSpot</span></span>
+        </div>
+        <span class="doc-badge">Internal positioning brief</span>
+      </div>
+      <div class="eyebrow header-eyebrow">Adam Kiszka &middot; Senior PMM Candidate</div>
+      <h1>Marketing Studio</h1>
+      <p class="lede">One workspace. Every campaign. Powered by the data already in your CRM.</p>
+    </div>
+  </header>
+
+  <nav class="sticky-nav" aria-label="Document sections">
+    <div class="wrap">
+      <div class="nav-inner">
+        <button class="nav-btn active" onclick="showPage('overview', this)">Overview</button>
+        <button class="nav-btn" onclick="showPage('positioning', this)">Positioning</button>
+        <button class="nav-btn" onclick="showPage('why-wins', this)">Why it wins</button>
+        <button class="nav-btn" onclick="showPage('proof', this)">Proof point</button>
+        <button class="nav-btn" onclick="showPage('ask', this)">Stakeholder ask</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <div id="page-overview" class="page active">
+      <div class="wrap">
+
+        <div class="block reveal pending">
+          <div class="eyebrow" style="margin-bottom:12px;">What it is</div>
+          <p class="block-body">Marketing Studio is HubSpot's AI-powered campaign planning workspace that helps marketing teams execute faster, eliminate hand-off delays, and maintain consistency across assets and channels.</p>
+        </div>
+
+        <div class="block reveal pending">
+          <div class="eyebrow" style="margin-bottom:12px;">The problem we're solving</div>
+          <p class="block-body">Marketing teams lose momentum before a campaign ever launches. Fragmented planning, assets living in separate tools, slow feedback loops, and constant tool switching slow execution and create inconsistency across channels. The result is campaigns that take months when they should take days.</p>
+        </div>
+
+        <div class="block reveal pending">
+          <div class="eyebrow" style="margin-bottom:12px;">Who it's for</div>
+          <p class="block-body">Marketing teams that need to manage complex, multi-channel campaigns at speed and scale, particularly teams collaborating across functions who can't afford to lose time to process friction.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="page-positioning" class="page">
+      <div class="wrap">
+        <div class="block reveal pending">
+          <div class="eyebrow" style="margin-bottom:12px;">Positioning statement</div>
+          <p class="block-body" style="margin-bottom:20px;">Marketing Studio is built for teams that need to move fast without sacrificing quality or consistency. Unlike point solutions and legacy platforms built for yesterday's marketing, Marketing Studio unifies planning, creation, and execution in one AI-powered workspace, informed by the customer data already living in HubSpot's CRM.</p>
+          <p class="block-body" style="margin-bottom:4px;">It is the operational backbone for Loop Marketing, enabling teams to continuously improve campaigns across all four stages:</p>
+          <div class="loop-grid">
+            <div class="loop-card">
+              <div class="loop-num">Stage 01</div>
+              <div class="loop-title">Express your brand</div>
+            </div>
+            <div class="loop-card">
+              <div class="loop-num">Stage 02</div>
+              <div class="loop-title">Tailor messages to each audience</div>
+            </div>
+            <div class="loop-card">
+              <div class="loop-num">Stage 03</div>
+              <div class="loop-title">Amplify across channels</div>
+            </div>
+            <div class="loop-card">
+              <div class="loop-num">Stage 04</div>
+              <div class="loop-title">Evolve based on results</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-why-wins" class="page">
+      <div class="wrap">
+        <div class="block reveal pending">
+          <div class="eyebrow" style="margin-bottom:20px;">Why it wins</div>
+          <div class="win-dots">
+            <div class="win-dot active" id="dot-0"></div>
+            <div class="win-dot" id="dot-1"></div>
+            <div class="win-dot" id="dot-2"></div>
+          </div>
+          <div class="accordion-card active" onclick="toggleAccordion(this, 0)">
+            <div class="accordion-header">
+              <div class="accordion-left">
+                <i class="ti ti-clock accordion-icon" aria-hidden="true"></i>
+                <span class="accordion-title">The most expensive part of any campaign is the time lost between strategy and execution</span>
+              </div>
+              <i class="ti ti-chevron-down accordion-chevron" aria-hidden="true"></i>
+            </div>
+            <div class="accordion-body">Marketing Studio eliminates that gap by keeping planning, creation, and launch in one place so teams spend their time building, not coordinating.</div>
+          </div>
+          <div class="accordion-card" onclick="toggleAccordion(this, 1)">
+            <div class="accordion-header">
+              <div class="accordion-left">
+                <i class="ti ti-cpu accordion-icon" aria-hidden="true"></i>
+                <span class="accordion-title">Most AI tools generate content without context</span>
+              </div>
+              <i class="ti ti-chevron-down accordion-chevron" aria-hidden="true"></i>
+            </div>
+            <div class="accordion-body">Marketing Studio generates campaigns informed by the customer data already in HubSpot's CRM, which means recommendations reflect actual buyer behavior rather than generic best practices.</div>
+          </div>
+          <div class="accordion-card" onclick="toggleAccordion(this, 2)">
+            <div class="accordion-header">
+              <div class="accordion-left">
+                <i class="ti ti-layout-kanban accordion-icon" aria-hidden="true"></i>
+                <span class="accordion-title">Because every asset, comment, and performance insight lives in the same workspace</span>
+              </div>
+              <i class="ti ti-chevron-down accordion-chevron" aria-hidden="true"></i>
+            </div>
+            <div class="accordion-body">Campaigns don't stall when stakeholders change or priorities shift. The work is always visible, always connected, and always moving forward.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-proof" class="page">
+      <div class="wrap">
+        <div class="block reveal pending">
+          <div class="eyebrow" style="margin-bottom:20px;">Proof point</div>
+          <div class="proof-card">
+            <div class="proof-stats">
+              <div>
+                <div class="proof-stat-num">$8M</div>
+                <div class="proof-stat-label">Revenue driven</div>
+              </div>
+              <div>
+                <div class="proof-stat-num">4,200%</div>
+                <div class="proof-stat-label">ROI</div>
+              </div>
+            </div>
+            <p class="proof-body">Clearwing ran its end-to-end AVL expo campaign in Marketing Hub, driving $8M in revenue and 4,200% ROI. <a class="proof-link" href="https://www.hubspot.com/case-studies/clearwing" target="_blank" rel="noopener">Read the case study &rarr;</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-ask" class="page">
+      <div class="wrap">
+        <div class="block reveal pending">
+          <div class="eyebrow" style="margin-bottom:20px;">What I need from stakeholders</div>
+          <div class="ask-list">
+            <div class="ask-item">
+              <span class="ask-num">01</span>
+              <span class="ask-text">What is on our development roadmap for the next quarter? How confident are we that we'll hit our target release date?</span>
+            </div>
+            <div class="ask-item">
+              <span class="ask-num">02</span>
+              <span class="ask-text">Do we have additional proof points we can point to?</span>
+            </div>
+            <div class="ask-item">
+              <span class="ask-num">03</span>
+              <span class="ask-text">What are the top 3 objections we're hearing from prospects or customers today?</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="name">Adam Kiszka</div>
+      <div class="role">Senior Product Marketing Manager &middot; <a href="https://www.linkedin.com/in/adamkiszka" target="_blank" rel="noopener">linkedin.com/in/adamkiszka</a></div>
+      <div style="margin-top:8px;"><a href="https://adamkiszkapmm.github.io/pmm_perspective-hubspot/" target="_blank" rel="noopener">View full PMM perspective &rarr;</a></div>
+      <div class="built-note">Built with Claude.</div>
+    </div>
+  </footer>
+
+  <script>
+    function showPage(id, btn) {
+      document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+      document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.getElementById('page-' + id).classList.add('active');
+      btn.classList.add('active');
+      triggerReveals();
+    }
+
+    function toggleAccordion(card, idx) {
+      var wasActive = card.classList.contains('active');
+      document.querySelectorAll('.accordion-card').forEach(function(c) { c.classList.remove('active'); });
+      if (!wasActive) { card.classList.add('active'); }
+      document.querySelectorAll('.win-dot').forEach(function(d, i) {
+        d.classList.toggle('active', i === idx && card.classList.contains('active'));
+      });
+    }
+
+    function triggerReveals() {
+      var els = document.querySelectorAll('.page.active .reveal.pending');
+      els.forEach(function(el, i) {
+        setTimeout(function() { el.classList.add('visible'); }, i * 120);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      triggerReveals();
+    });
+  </script>
+
+</body>
+</html>
